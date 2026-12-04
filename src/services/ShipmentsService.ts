@@ -146,6 +146,23 @@ export abstract class ShipmentsService {
              */
             emissions?: 'all' | 'with_co2e' | 'without_co2e'
             /**
+             * Include only shipments with an emission intensity less than this value, in g CO2e per tonne-kilometre.
+             *
+             */
+            intensityLt?: string
+            /**
+             * Include only shipments with an emission intensity greater than this value, in g CO2e per tonne-kilometre.
+             *
+             */
+            intensityGt?: string
+            /**
+             * Filter shipments by whether they have an emission intensity.
+             * Shipments without emissions do not have an emission intensity.
+             * `false` cannot be combined with `intensity_lt` or `intensity_gt`.
+             *
+             */
+            intensitySet?: boolean
+            /**
              * Whether to include approximate shipment totals in the response.
              *
              */
@@ -183,6 +200,9 @@ export abstract class ShipmentsService {
                 id: data?.id,
                 flagged: data?.flagged,
                 emissions: data?.emissions,
+                intensity_lt: data?.intensityLt,
+                intensity_gt: data?.intensityGt,
+                intensity_set: data?.intensitySet,
                 include_totals: data?.includeTotals,
             },
             errors: {
@@ -201,8 +221,8 @@ export abstract class ShipmentsService {
      * At least one filter is required: a request with no filters set is
      * rejected to avoid deleting every shipment for the account by accident.
      *
-     * In some cases the request will be rejected (400 validation error) if
-     * there is too much data to delete. Narrow the provided filters and try again.
+     * Deletion happens asynchronously: this only schedules it. The matching
+     * shipments may still be listed for a short time after the request.
      *
      * @param data Request data
      * @param options Additional operation options
@@ -303,6 +323,23 @@ export abstract class ShipmentsService {
              *
              */
             emissions?: 'all' | 'with_co2e' | 'without_co2e'
+            /**
+             * Include only shipments with an emission intensity less than this value, in g CO2e per tonne-kilometre.
+             *
+             */
+            intensityLt?: string
+            /**
+             * Include only shipments with an emission intensity greater than this value, in g CO2e per tonne-kilometre.
+             *
+             */
+            intensityGt?: string
+            /**
+             * Filter shipments by whether they have an emission intensity.
+             * Shipments without emissions do not have an emission intensity.
+             * `false` cannot be combined with `intensity_lt` or `intensity_gt`.
+             *
+             */
+            intensitySet?: boolean
         },
         options?: {
             /**
@@ -331,6 +368,9 @@ export abstract class ShipmentsService {
                 id: data?.id,
                 flagged: data?.flagged,
                 emissions: data?.emissions,
+                intensity_lt: data?.intensityLt,
+                intensity_gt: data?.intensityGt,
+                intensity_set: data?.intensitySet,
             },
             errors: {
                 400: `The request is invalid. Parameters may be missing or are invalid`,
@@ -452,6 +492,23 @@ export abstract class ShipmentsService {
              *
              */
             emissions?: 'all' | 'with_co2e' | 'without_co2e'
+            /**
+             * Include only shipments with an emission intensity less than this value, in g CO2e per tonne-kilometre.
+             *
+             */
+            intensityLt?: string
+            /**
+             * Include only shipments with an emission intensity greater than this value, in g CO2e per tonne-kilometre.
+             *
+             */
+            intensityGt?: string
+            /**
+             * Filter shipments by whether they have an emission intensity.
+             * Shipments without emissions do not have an emission intensity.
+             * `false` cannot be combined with `intensity_lt` or `intensity_gt`.
+             *
+             */
+            intensitySet?: boolean
         },
         options?: {
             /**
@@ -491,6 +548,9 @@ export abstract class ShipmentsService {
                 id: data?.id,
                 flagged: data?.flagged,
                 emissions: data?.emissions,
+                intensity_lt: data?.intensityLt,
+                intensity_gt: data?.intensityGt,
+                intensity_set: data?.intensitySet,
             },
             errors: {
                 400: `The request is invalid. Parameters may be missing or are invalid`,
@@ -743,6 +803,23 @@ export abstract class ShipmentsService {
              *
              */
             emissions?: 'all' | 'with_co2e' | 'without_co2e'
+            /**
+             * Include only shipments with an emission intensity less than this value, in g CO2e per tonne-kilometre.
+             *
+             */
+            intensityLt?: string
+            /**
+             * Include only shipments with an emission intensity greater than this value, in g CO2e per tonne-kilometre.
+             *
+             */
+            intensityGt?: string
+            /**
+             * Filter shipments by whether they have an emission intensity.
+             * Shipments without emissions do not have an emission intensity.
+             * `false` cannot be combined with `intensity_lt` or `intensity_gt`.
+             *
+             */
+            intensitySet?: boolean
         },
         options?: {
             /**
@@ -774,6 +851,9 @@ export abstract class ShipmentsService {
                 id: data?.id,
                 flagged: data?.flagged,
                 emissions: data?.emissions,
+                intensity_lt: data?.intensityLt,
+                intensity_gt: data?.intensityGt,
+                intensity_set: data?.intensitySet,
             },
             errors: {
                 400: `The request is invalid. Parameters may be missing or are invalid`,
