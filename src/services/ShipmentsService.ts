@@ -201,8 +201,8 @@ export abstract class ShipmentsService {
      * At least one filter is required: a request with no filters set is
      * rejected to avoid deleting every shipment for the account by accident.
      *
-     * In some cases the request will be rejected (400 validation error) if
-     * there is too much data to delete. Narrow the provided filters and try again.
+     * Deletion happens asynchronously: this only schedules it. The matching
+     * shipments may still be listed for a short time after the request.
      *
      * @param data Request data
      * @param options Additional operation options
