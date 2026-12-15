@@ -116,6 +116,18 @@ export abstract class ShipmentsService {
              */
             calculationBatchId?: Array<string>
             /**
+             * Filter shipments to those referenced by the calculation batches of one
+             * calculation batch group, as returned by `POST /shipments/calculate`.
+             * Supply at most one group ID.
+             *
+             * - Includes shipments regardless of calculation batch status or calculation outcome.
+             * - Returns current shipment versions and excludes deleted shipments.
+             * - Combines with other filters using AND.
+             * - Requires access to the supplied group and each returned shipment.
+             *
+             */
+            calculationBatchGroupId?: Array<string>
+            /**
              * Filter shipments by the IDs of the data sheet uploads their shipment
              * batches were created from. Values are OR'd: a shipment matches if its
              * batch came from any of the given data sheets.
@@ -195,6 +207,7 @@ export abstract class ShipmentsService {
                 shipper_id: data?.shipperId,
                 shipment_batch_id: data?.shipmentBatchId,
                 calculation_batch_id: data?.calculationBatchId,
+                calculation_batch_group_id: data?.calculationBatchGroupId,
                 data_sheet_id: data?.dataSheetId,
                 tag_id: data?.tagId,
                 id: data?.id,
@@ -294,6 +307,18 @@ export abstract class ShipmentsService {
              */
             calculationBatchId?: Array<string>
             /**
+             * Filter shipments to those referenced by the calculation batches of one
+             * calculation batch group, as returned by `POST /shipments/calculate`.
+             * Supply at most one group ID.
+             *
+             * - Includes shipments regardless of calculation batch status or calculation outcome.
+             * - Returns current shipment versions and excludes deleted shipments.
+             * - Combines with other filters using AND.
+             * - Requires access to the supplied group and each returned shipment.
+             *
+             */
+            calculationBatchGroupId?: Array<string>
+            /**
              * Filter shipments by the IDs of the data sheet uploads their shipment
              * batches were created from. Values are OR'd: a shipment matches if its
              * batch came from any of the given data sheets.
@@ -363,6 +388,7 @@ export abstract class ShipmentsService {
                 shipper_id: data?.shipperId,
                 shipment_batch_id: data?.shipmentBatchId,
                 calculation_batch_id: data?.calculationBatchId,
+                calculation_batch_group_id: data?.calculationBatchGroupId,
                 data_sheet_id: data?.dataSheetId,
                 tag_id: data?.tagId,
                 id: data?.id,
@@ -463,6 +489,18 @@ export abstract class ShipmentsService {
              */
             calculationBatchId?: Array<string>
             /**
+             * Filter shipments to those referenced by the calculation batches of one
+             * calculation batch group, as returned by `POST /shipments/calculate`.
+             * Supply at most one group ID.
+             *
+             * - Includes shipments regardless of calculation batch status or calculation outcome.
+             * - Returns current shipment versions and excludes deleted shipments.
+             * - Combines with other filters using AND.
+             * - Requires access to the supplied group and each returned shipment.
+             *
+             */
+            calculationBatchGroupId?: Array<string>
+            /**
              * Filter shipments by the IDs of the data sheet uploads their shipment
              * batches were created from. Values are OR'd: a shipment matches if its
              * batch came from any of the given data sheets.
@@ -522,6 +560,13 @@ export abstract class ShipmentsService {
              * Identifiers of the calculation batches created.
              */
             calculationBatchIds: Array<string>
+            /**
+             * Identifier of the group that holds every calculation batch this
+             * request created. Use it with the `calculation_batch_group_id`
+             * shipments filter. Null when no shipments matched.
+             *
+             */
+            calculationBatchGroupId: string | null
         }>,
         ApiError
     > {
@@ -543,6 +588,7 @@ export abstract class ShipmentsService {
                 shipper_id: data?.shipperId,
                 shipment_batch_id: data?.shipmentBatchId,
                 calculation_batch_id: data?.calculationBatchId,
+                calculation_batch_group_id: data?.calculationBatchGroupId,
                 data_sheet_id: data?.dataSheetId,
                 tag_id: data?.tagId,
                 id: data?.id,
@@ -774,6 +820,18 @@ export abstract class ShipmentsService {
              */
             calculationBatchId?: Array<string>
             /**
+             * Filter shipments to those referenced by the calculation batches of one
+             * calculation batch group, as returned by `POST /shipments/calculate`.
+             * Supply at most one group ID.
+             *
+             * - Includes shipments regardless of calculation batch status or calculation outcome.
+             * - Returns current shipment versions and excludes deleted shipments.
+             * - Combines with other filters using AND.
+             * - Requires access to the supplied group and each returned shipment.
+             *
+             */
+            calculationBatchGroupId?: Array<string>
+            /**
              * Filter shipments by the IDs of the data sheet uploads their shipment
              * batches were created from. Values are OR'd: a shipment matches if its
              * batch came from any of the given data sheets.
@@ -846,6 +904,7 @@ export abstract class ShipmentsService {
                 shipper_id: data?.shipperId,
                 shipment_batch_id: data?.shipmentBatchId,
                 calculation_batch_id: data?.calculationBatchId,
+                calculation_batch_group_id: data?.calculationBatchGroupId,
                 data_sheet_id: data?.dataSheetId,
                 tag_id: data?.tagId,
                 id: data?.id,
